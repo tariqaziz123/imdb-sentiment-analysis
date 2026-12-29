@@ -8,14 +8,35 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-st.title("🎬 IMDB Movie Review Sentiment Analyzer")
+# Application navigation
+home = st.Page(
+    "pages/1_Home.py",
+    title="Home",
+    icon="🏠",
+    default=True
+)
 
-st.markdown("""
-Welcome to our NLP-based movie review sentiment analysis application.
+sentiment = st.Page(
+    "pages/2_Sentiment_Analyzer.py",
+    title="Sentiment Analyzer",
+    icon="💬"
+)
 
-Analyze movie reviews using two different approaches:
-- Traditional Machine Learning (TF-IDF + Logistic Regression)
-- Modern NLP (DistilBERT)
-""")
+explorer = st.Page(
+    "pages/3_Dataset_Explorer.py",
+    title="Dataset Explorer",
+    icon="📊"
+)
 
-st.info("Our application is currently under development.")
+comparison = st.Page(
+    "pages/4_Model_Comparison.py",
+    title="Model Comparison",
+    icon="📈"
+)
+
+navigation = st.navigation(
+    [home, sentiment, explorer, comparison],
+    position="sidebar"
+)
+
+navigation.run()
