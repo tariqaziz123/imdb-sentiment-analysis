@@ -4,14 +4,39 @@ import streamlit as st
 st.set_page_config(
     page_title="IMDB Sentiment Analyzer",
     page_icon="🎬",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("🎬 IMDB Movie Review Sentiment Analyzer")
-
-st.write(
-    "Welcome! Analyze movie reviews using "
-    "Machine Learning and Natural Language Processing."
+# Application navigation
+home = st.Page(
+    "pages/1_Home.py",
+    title="Home",
+    icon="🏠",
+    default=True
 )
 
-st.success("Streamlit is working successfully!")
+sentiment = st.Page(
+    "pages/2_Sentiment_Analyzer.py",
+    title="Sentiment Analyzer",
+    icon="💬"
+)
+
+explorer = st.Page(
+    "pages/3_Dataset_Explorer.py",
+    title="Dataset Explorer",
+    icon="📊"
+)
+
+comparison = st.Page(
+    "pages/4_Model_Comparison.py",
+    title="Model Comparison",
+    icon="📈"
+)
+
+navigation = st.navigation(
+    [home, sentiment, explorer, comparison],
+    position="sidebar"
+)
+
+navigation.run()
