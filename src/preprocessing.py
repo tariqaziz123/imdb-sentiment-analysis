@@ -1,18 +1,15 @@
-from preprocessing import clean_text
+def cleanText(text):
+  # Convert text into lowercase
+  text = text.lower()
+  # Remove HTML tags
+  text = re.sub(r'<.*?>' , " ", text)
+  # Remove punctuation and special characters
+  text = re.sub(r'[^a-zA-Z\s]', ' ', text)
+  # Tokenization
+  words = word_tokenize(text)
+  # Remove stopword
+  words = [word for word in words if word not in stop_words]
+  # join words
+  text = ' '.join(words)
 
-def predict_sentiment(review):
-
-    cleaned = clean_text(review)
-    vector = tfidf.transform([cleaned])
-
-    prediction = model.predict(vector)[0]
-    probabilities = model.predict_proba(vector)[0]
-
-    confidence = max(probabilities)
-
-    return {
-        "sentiment": le.inverse_transform([prediction])[0],
-        "confidence": round(float(confidence), 2)
-    }
-
-print(predict_sentiment("This movie is amazing!"))
+  return text
