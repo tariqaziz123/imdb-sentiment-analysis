@@ -1,82 +1,87 @@
 
 import streamlit as st
 
+from src.prediction_service import (
+    predict_logistic_regression,
+    predict_distilbert
+)
+
 st.title("💬 Sentiment Analyzer")
 
 st.write(
-    "Analyze an IMDB movie review using Natural Language Processing."
+    "Analyze movie reviews using two NLP models "
+    "and compare their predictions."
 )
 
-st.markdown("---")
+st.divider()
 
-# Review input
 st.subheader("Enter Your Movie Review")
 
 review = st.text_area(
-    "Review",
-    placeholder="Example: This movie was absolutely fantastic. "
-                "The acting, story, and direction were amazing!",
-    height=200,
-    label_visibility="collapsed"
+    "Movie Review",
+    placeholder="This movie was absolutely fantastic...",
+    height=200
 )
 
-# Review statistics
 col1, col2 = st.columns(2)
 
 col1.metric("Characters", len(review))
 col2.metric("Words", len(review.split()))
 
-st.markdown("---")
-
-if st.button("🚀 Analyze Sentiment", type="primary",
-             use_container_width=True):
+if st.button(
+    "🚀 Analyze Sentiment",
+    type="primary",
+    use_container_width=True
+):
 
     if not review.strip():
-        st.warning("Please enter a movie review first.")
+        st.warning("Please enter a movie review.")
 
     else:
-        st.success("Review submitted successfully!")
-
-        # Temporary demonstration predictions
-        # Replace these with actual model predictions later.
-
         st.subheader("Prediction Results")
 
         col1, col2 = st.columns(2)
 
+        # Logistic Regression
         with col1:
             st.markdown("### 🧠 Logistic Regression")
 
-            st.markdown(
-                "<h2 style='color:#22C55E;'>Positive</h2>",
-                unsafe_allow_html=True
-            )
+            try:
+                result = predict_logistic_regression(review)
 
-            st.progress(0.88)
-            st.caption("Confidence: 88%")
+                st.success(result["sentiment"])
+                st.progress(result["confidence"])
+                st.caption(
+                    f"Confidence: {result['confidence']:.1%}"
+                )
 
+            except (ImportError, ModuleNotFoundError, FileNotFoundError):
+                st.warning("Model is not integrated yet.")
+
+            except Exception as e:
+                st.error(f"Prediction failed: {e}")
+
+        # DistilBERT
         with col2:
             st.markdown("### 🤖 DistilBERT")
 
-            st.markdown(
-                "<h2 style='color:#22C55E;'>Positive</h2>",
-                unsafe_allow_html=True
-            )
+            try:
+                result = predict_distilbert(review)
 
-            st.progress(0.94)
-            st.caption("Confidence: 94%")
+                st.success(result["sentiment"])
+                st.progress(result["confidence"])
+                st.caption(
+                    f"Confidence: {result['confidence']:.1%}"
+                )
 
-        st.info(
-            "These are demonstration predictions, not actual model outputs."
-        )
+            except (ImportError, ModuleNotFoundError, FileNotFoundError):
+                st.warning("Model is not integrated yet.")
 
-else:
-    st.info(
-        "Enter a movie review and click Analyze Sentiment to see results."
-    )
+            except Exception as e:
+                st.error(f"Prediction failed: {e}")
 
-st.markdown("---")
+st.divider()
 
 st.caption(
-    "Models: TF-IDF + Logistic Regression | Hugging Face DistilBERT"
+    "Models: TF-IDF + Logistic Regression | DistilBERT"
 )
