@@ -5,17 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b53f61fe-e76c-4505-a77a-5797850eb986" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/1_Home.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/2_Sentiment_Analyzer.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/3_Dataset_Explorer.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/4_Model_Comparision.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/preprocessing.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/traditional_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/transformer_model.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/Traditional_ML.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/label_encoder.pkl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/logistic_regression.pkl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/tfidf.pkl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebook/Traditional_ML.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/preprocessing.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/preprocessing.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/traditional_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/traditional_model.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +25,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="README" />
+        <option value="Jupyter Notebook" />
         <option value="Python Script" />
       </list>
     </option>
@@ -35,23 +35,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1230478713538026" />
-      <entry key="MS500" value="2.5925806940067733" />
-      <entry key="S2" value="4.129203668803871" />
-      <entry key="S5" value="4.6218252990140245" />
-      <entry key="S10" value="4.912339289350085" />
-      <entry key="S30" value="9.182256138704172" />
-      <entry key="S60" value="15.830488890599716" />
-      <entry key="M2" value="22.40694748437659" />
-      <entry key="M5" value="28.14842477441647" />
-      <entry key="M10" value="30.458226304793055" />
-      <entry key="M15" value="31.278593626026225" />
-      <entry key="M30" value="32.12556109354762" />
-      <entry key="H1" value="32.55929104784851" />
-      <entry key="H2" value="32.77876610388451" />
-      <entry key="H4" value="32.88916230999385" />
-      <entry key="D1" value="32.98149631748791" />
-      <entry key="W1" value="32.997355863122785" />
+      <entry key="MS100" value="1.175386470450602" />
+      <entry key="MS500" value="2.7446525286228" />
+      <entry key="S2" value="4.207338467474378" />
+      <entry key="S5" value="4.657765161513184" />
+      <entry key="S10" value="4.824353166064091" />
+      <entry key="S30" value="4.9423441856761965" />
+      <entry key="S60" value="5.079522016502537" />
+      <entry key="M2" value="5.916924537362284" />
+      <entry key="M5" value="8.596610939768187" />
+      <entry key="M10" value="11.300563679915602" />
+      <entry key="M15" value="13.876213557653085" />
+      <entry key="M30" value="21.719477919871082" />
+      <entry key="H1" value="31.908457648402653" />
+      <entry key="H2" value="40.52285793221818" />
+      <entry key="H4" value="46.1808720749484" />
+      <entry key="D1" value="51.77289549394384" />
+      <entry key="W1" value="52.82233827541764" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,23 +73,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9906987424141407" />
-      <entry key="MS500" value="2.5426462055063395" />
-      <entry key="S2" value="4.110755260632564" />
-      <entry key="S5" value="4.613678226609527" />
-      <entry key="S10" value="4.907832468110527" />
-      <entry key="S30" value="9.176764167805702" />
-      <entry key="S60" value="15.824515099013208" />
-      <entry key="M2" value="22.40234651827328" />
-      <entry key="M5" value="28.14601745623775" />
-      <entry key="M10" value="30.456908281760075" />
-      <entry key="M15" value="31.277687838926894" />
-      <entry key="M30" value="32.12509420120937" />
-      <entry key="H1" value="32.55905401600249" />
-      <entry key="H2" value="32.77864668058827" />
-      <entry key="H4" value="32.88910237012004" />
-      <entry key="D1" value="32.98148629569296" />
-      <entry key="W1" value="32.99735443065709" />
+      <entry key="MS100" value="1.0890942685834206" />
+      <entry key="MS500" value="2.7027925840124225" />
+      <entry key="S2" value="4.191088430168298" />
+      <entry key="S5" value="4.65054797877439" />
+      <entry key="S10" value="4.820611731146469" />
+      <entry key="S30" value="4.941065712357756" />
+      <entry key="S60" value="5.078861985917797" />
+      <entry key="M2" value="5.916512363683587" />
+      <entry key="M5" value="8.596225262031103" />
+      <entry key="M10" value="11.299653829445699" />
+      <entry key="M15" value="13.874894257030041" />
+      <entry key="M30" value="21.717924820905612" />
+      <entry key="H1" value="31.907236016985998" />
+      <entry key="H2" value="40.52208699734885" />
+      <entry key="H4" value="46.180438309989526" />
+      <entry key="D1" value="51.77281565739935" />
+      <entry key="W1" value="52.82232667357282" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -104,6 +104,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.test_model.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
@@ -118,6 +119,12 @@
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\imdb-sentiment-analysis\notebooks" />
+      <recent name="D:\imdb-sentiment-analysis\models" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
