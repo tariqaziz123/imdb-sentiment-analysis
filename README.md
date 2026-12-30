@@ -5,7 +5,7 @@ This project classifies IMDB movie reviews as Positive or Negative using TF-IDF 
 
 ## Model Files
 - `tfidf_vectorizer.pkl` – Saved TF-IDF vectorizer.
-- `traditional_model.pkl` – Trained Logistic Regression model.
+- `logistic_regression.pkl` – Trained Logistic Regression model.
 - `label_encoder.pkl` – Saved label encoder.
 
 ## Installation
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 import joblib
 
 tfidf = joblib.load("tfidf_vectorizer.pkl")
-model = joblib.load("traditional_model.pkl")
+model = joblib.load("logistic_regression.pkl")
 le = joblib.load("label_encoder.pkl")
 ```
 
