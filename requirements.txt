@@ -1,7 +1,23 @@
+
+# Data processing
 pandas
 numpy
+
+# Machine learning
 scikit-learn
-nltk
 joblib
+nltk
+
+# Visualization
 matplotlib
 seaborn
+plotly
+
+# Streamlit
+streamlit
+
+# Deep learning and Transformers
+torch
+transformers
+accelerate
+safetensors
