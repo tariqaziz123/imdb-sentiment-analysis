@@ -1,35 +1,44 @@
-# IMDB Sentiment Analysis
+# 🎬 IMDB Sentiment Analysis
 
-## Project Overview
+An NLP-based sentiment analysis application that classifies IMDB movie reviews as **Positive** or **Negative** using traditional machine learning and transformer-based deep learning.
 
-This project is a Natural Language Processing (NLP) application that classifies IMDB movie reviews into two sentiment categories: **Positive** and **Negative**.
+This project compares **TF-IDF + Logistic Regression** with **DistilBERT** and provides an interactive Streamlit dashboard for sentiment prediction, dataset exploration, and model evaluation.
 
-The project explores traditional machine learning and modern transformer-based NLP approaches to understand and compare sentiment classification performance.
+## 🚀 Project Overview
 
-## Technologies Used
+The project explores two approaches to Natural Language Processing:
 
-- Python
-- Pandas and NumPy
-- NLTK
-- Scikit-learn
-- TF-IDF
-- Logistic Regression
-- Hugging Face Transformers (DistilBERT – integration pending)
-- Streamlit
-- Matplotlib and Seaborn
-- Joblib
+1. **Traditional Machine Learning:** TF-IDF feature extraction with Logistic Regression.
+2. **Transformer-Based Deep Learning:** Fine-tuned DistilBERT using Hugging Face Transformers.
 
-## Features
+Both models are evaluated on the same test dataset to provide a fair performance comparison.
 
-- IMDB dataset exploration and visualization
-- Text preprocessing and cleaning
-- Sentiment classification using Logistic Regression
-- Interactive Streamlit dashboard
-- Real-time movie review sentiment prediction
-- Prediction confidence scores
-- Model performance comparison (pending DistilBERT integration)
+## ✨ Features
 
-## Project Structure
+- Interactive Streamlit dashboard.
+- IMDB dataset exploration and visualization.
+- Text preprocessing and cleaning.
+- Sentiment prediction using Logistic Regression.
+- Sentiment prediction using fine-tuned DistilBERT.
+- Prediction confidence scores.
+- Model performance comparison.
+- Accuracy, precision, recall, and F1-score evaluation.
+- Confusion matrix visualization.
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| NLP | NLTK |
+| Traditional ML | Scikit-learn, TF-IDF, Logistic Regression |
+| Deep Learning | PyTorch, Transformers, DistilBERT |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Web Application | Streamlit |
+| Model Persistence | Joblib |
+
+## 📂 Project Structure
 
 ```text
 imdb-sentiment-analysis/
@@ -45,127 +54,225 @@ imdb-sentiment-analysis/
 │   └── 4_Model_Comparison.py
 │
 ├── src/
+│   ├── __init__.py
 │   ├── preprocessing.py
 │   ├── traditional_model.py
 │   ├── transformer_model.py
-│   └── prediction_service.py
+│   ├── prediction_service.py
+│   └── load_model.py
 │
 ├── notebooks/
 │   └── Traditional_ML.ipynb
 │
 ├── models/
-│   ├── tfidf_vectorizer.pkl
-│   ├── logistic_regression.pkl
-│   └── label_encoder.pkl
+│   └── (Generated model files)
 │
-└── data/
+├── data/
+│   └── IMDB_Dataset.csv
+│
+├── train_distilbert.py
+└── train_traditional_comparison.py
 ```
 
-## Dataset
+**Note:** Trained models, datasets, and training outputs are excluded from GitHub. They must be generated locally.
+
+## 📊 Dataset
 
 **IMDB Movie Reviews Dataset**
 
 - Total reviews: 50,000
 - Positive reviews: 25,000
 - Negative reviews: 25,000
+- Features: Review text and sentiment label.
 
-The dataset contains movie reviews labeled as positive or negative.
+Download the dataset from Kaggle:
 
-## Installation
+https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
 
-Clone the repository:
+After downloading, place `IMDB_Dataset.csv` inside the `data/` directory.
+
+## ⚙️ Installation
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/tariqaziz123/imdb-sentiment-analysis
+git clone https://github.com/tariqaziz123/imdb-sentiment-analysis.git
+
 cd imdb-sentiment-analysis
 ```
 
-Create and activate a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Install dependencies:
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+On Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Application
+### 4. Download the dataset
 
-Start the Streamlit application:
+Download the IMDB dataset and place it at:
+
+```text
+data/IMDB_Dataset.csv
+```
+
+## 🧠 Model Training
+
+The trained model files are not included in the repository. Run the training scripts to generate them.
+
+### 1. Train Logistic Regression for the application
+
+Run the `Traditional_ML.ipynb` notebook in Jupyter or PyCharm.
+
+This trains the traditional model on the full dataset and generates:
+
+```text
+models/
+├── tfidf_vectorizer.pkl
+├── logistic_regression.pkl
+└── label_encoder.pkl
+```
+
+### 2. Train DistilBERT
+
+```bash
+python train_distilbert.py
+```
+
+The script fine-tunes DistilBERT using:
+
+- Model: `distilbert-base-uncased`
+- Sample size: 2,000 reviews
+- Training set: 1,400 reviews
+- Validation set: 300 reviews
+- Test set: 300 reviews
+- Epochs: 2
+
+The fine-tuned model is saved in:
+
+```text
+models/distilbert_model/
+```
+
+### 3. Train the comparison baseline
+
+```bash
+python train_traditional_comparison.py
+```
+
+This trains a separate TF-IDF + Logistic Regression model using the same sample and data split as DistilBERT.
+
+It generates prediction and evaluation files used by the Model Comparison page.
+
+**Important:** The comparison baseline is separate from the full-dataset Logistic Regression model used by the prediction application.
+
+## ▶️ Running the Application
+
+After generating all required model files, run:
 
 ```bash
 streamlit run app.py
 ```
 
-The application provides the following pages:
+Open the local URL displayed in your terminal, usually:
 
-1. Home Dashboard
-2. Sentiment Analyzer
-3. Dataset Explorer
-4. Model Comparison
+http://localhost:8501
 
-## Traditional Machine Learning Model
+### Application Pages
 
-The first classification model uses:
-
-- Text preprocessing
-- TF-IDF vectorization
-- Logistic Regression
-
-The trained model and supporting files are saved in the `models/` directory.
-
-### Model Files
-
-| File | Description |
+| Page | Description |
 |---|---|
-| `tfidf_vectorizer.pkl` | Trained TF-IDF vectorizer |
-| `logistic_regression.pkl` | Trained Logistic Regression model |
-| `label_encoder.pkl` | Sentiment label encoder |
+| Home | Project overview and dashboard |
+| Sentiment Analyzer | Predict sentiment using both models |
+| Dataset Explorer | Explore reviews and sentiment distribution |
+| Model Comparison | Compare evaluation metrics and confusion matrices |
 
-## Prediction
+## 📈 Model Evaluation
 
-The application accepts a movie review and predicts:
+Both comparison models were evaluated using the same 300 test reviews.
 
-- Positive or Negative sentiment
-- Prediction confidence score
+### Performance Results
 
-## Model Evaluation
+| Metric | Logistic Regression | DistilBERT |
+|---|---:|---:|
+| Accuracy | 85.33% | 90.33% |
+| Precision | 83.12% | 88.74% |
+| Recall | 87.67% | 91.78% |
+| F1 Score | 85.33% | 90.24% |
 
-The traditional model is evaluated using:
+### Confusion Matrices
 
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
+**Logistic Regression**
 
-Actual evaluation results will be documented after final model integration.
+```text
+[[128  26]
+ [ 18 128]]
+```
 
-## Project Status
+**DistilBERT**
+
+```text
+[[137  17]
+ [ 12 134]]
+```
+
+### Results Analysis
+
+DistilBERT achieved 90.33% accuracy, compared with 85.33% for Logistic Regression.
+
+The experiment shows a 5-percentage-point accuracy difference in favor of DistilBERT.
+
+DistilBERT uses contextual representations from a pretrained Transformer model, whereas Logistic Regression relies on TF-IDF text features.
+
+## 📝 Conclusion
+
+This project demonstrates the application of Natural Language Processing for binary sentiment classification of movie reviews.
+
+The experimental results show that DistilBERT outperformed the TF-IDF + Logistic Regression baseline across the reported evaluation metrics on the shared test dataset.
+
+The project also demonstrates how traditional machine learning and modern transformer-based models can be integrated into an interactive Streamlit application.
+
+## 👥 Team Contributions
+
+The project was developed collaboratively with three members:
+
+- **Person 1:** Dataset exploration, text preprocessing, TF-IDF feature extraction, Logistic Regression training, and evaluation.
+- **Person 2:** Transformer-based sentiment classification using DistilBERT.
+- **Person 3:** Streamlit dashboard development, model integration, testing, documentation, and presentation.
+
+## 📌 Project Status
 
 - [x] Dataset exploration
 - [x] Text preprocessing
 - [x] TF-IDF feature extraction
 - [x] Logistic Regression training
-- [x] Model evaluation
-- [x] Model saving and loading
-- [x] Streamlit application
-- [x] Logistic Regression integration
-- [ ] DistilBERT integration
-- [ ] Final model comparison
-- [ ] Final project conclusion
+- [x] DistilBERT fine-tuning
+- [x] Model integration
+- [x] Streamlit dashboard
+- [x] Sentiment prediction
+- [x] Model performance comparison
+- [x] Confusion matrix visualization
+- [x] README documentation
 
-## Team Contributions
+---
 
-The project is divided into three responsibilities:
-
-- **Person 1:** Dataset exploration, preprocessing, and traditional machine learning.
-- **Person 2:** Transformer-based sentiment classification using DistilBERT.
-- **Person 3:** Streamlit UI, model integration, testing, documentation, and presentation.
-
-## Conclusion
-
-This project demonstrates how Natural Language Processing and machine learning can be used to analyze movie review sentiment. It aims to compare traditional machine learning with transformer-based approaches and provide an interactive sentiment analysis application.
+**Project:** IMDB Sentiment Analysis  
+**Domain:** Natural Language Processing (NLP)  
+**Framework:** Streamlit
